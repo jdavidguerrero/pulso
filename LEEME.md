@@ -59,7 +59,9 @@ En Tareas, ambas cuentas pueden abrir Plantillas. Elige Inicio del proyecto para
 
 Abre [Pulso web](https://pulso-seven-rho.vercel.app/) con el correo y la contraseña de tu cuenta de Supabase Auth. La sesión se guarda en la pestaña. Usa Salir al terminar. La cuenta recibe su rol desde la base. Los enlaces de activación del Mac solo sirven para SQLite. La web abre un espacio independiente, sin copiar archivos ni respuestas locales.
 
-Para el alta, el administrador crea dos usuarios en Authentication → Users, con correos verificados y contraseñas personales. Desactiva el registro abierto en Authentication si está habilitado. No asignes roles por orden de registro. Confirma la identidad de cada titular y sustituye los dos UUID en el editor SQL privado antes de ejecutar una sola vez.
+Para el primer acceso web, abre **Activar mi cuenta**, pega únicamente tu código privado y escribe dos veces una contraseña de al menos 12 caracteres. Si falla al guardar después de validar el código, reintenta en esa pestaña. Descarta el archivo tras usarlo. En adelante usa tu correo y contraseña. Si el código vence, solicita otro al administrador.
+
+Para el alta, el administrador genera una invitación individual por usuario con Supabase Auth Admin generateLink de tipo invite y entrega el valor hashed_token de forma privada. El código acredita acceso a esa cuenta. Mantenlo fuera del repositorio y de los registros. La aplicación lo canjea con verifyOtp y luego guarda la contraseña con updateUser. Desactiva el registro abierto en Authentication si está habilitado. No asignes roles por orden de registro. Confirma la identidad de cada titular y sustituye los dos UUID en el editor SQL privado antes de ejecutar una sola vez.
 
 ```sql
 insert into pulso.members(uid,actor) values
