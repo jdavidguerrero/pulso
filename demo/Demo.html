@@ -1,0 +1,401 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pulso · Estudio privado</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#20211f;font:16px/1.5 system-ui,sans-serif}header,nav,.row,.bar,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:20px max(4%,(100% - 1060px)/2);background:white;border-bottom:1px solid #dedfd9}.brand{font-weight:850;font-size:25px;letter-spacing:-1px}.logo{display:flex;gap:3px;align-items:center;height:36px}.logo i{background:#ff5435;width:5px;border-radius:5px}button,a{color:inherit;cursor:pointer}button{font:600 14px system-ui;border:0;padding:12px 17px;border-radius:24px;background:#eeeee9}button:hover{filter:brightness(.93)}button.active,.primary{background:#20211f;color:white}.accent{background:#c8fb85;color:#191f18}nav button,.plain{background:transparent}main{max-width:1100px;margin:auto;padding:36px 20px 90px}h1,h2,h3,p{margin:0 0 12px;overflow-wrap:anywhere}h1{letter-spacing:-.055em;font-size:clamp(32px,5vw,52px);line-height:1.12}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:17px}small,.muted,label{color:#61645f;font-size:14px}.hero,article,.login{border-radius:22px;padding:24px;background:white;border:1px solid #e5e5de;margin:16px 0;overflow-wrap:anywhere;min-width:0}.hero{position:relative;overflow:hidden;background:#202321;color:white;padding:30px}.hero small{color:#c5cabf}.hero>*{position:relative}.hero svg{position:absolute;right:0;top:0;width:42%;height:100%;opacity:.75}.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.stats b{display:block;font-size:27px;color:#c8fb85}.grid,form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}.line{border-top:1px solid #e9e9e4;padding:15px 0}.line:last-child{padding-bottom:0}.tag{display:inline-block;background:#ede8ff;padding:4px 10px;border-radius:10px;font-size:13px;font-weight:600}.warn{color:#ab381c;background:#ffebe3}.ok{background:#dcf8c0}dialog,.login{width:min(94%,590px);border:0;border-radius:22px;padding:25px;color:inherit}.login{max-width:420px;margin:12vh auto}.login .brand{margin-bottom:36px}dialog::backdrop{background:#10131088}label{display:block;min-width:0;font-weight:550}input,select,textarea{width:100%;min-width:0;display:block;margin-top:5px;font:16px system-ui;color:#20211f;border:1px solid #d4d6ce;background:#fafaf8;border-radius:10px;padding:11px}textarea{height:76px}form .wide,form .row,form h2{grid-column:1/-1}audio{width:100%;margin:10px 0}output{position:fixed;bottom:20px;left:5%;background:#ad371e;color:white;border-radius:14px;padding:15px;max-width:90%;z-index:10}summary{cursor:pointer;font-weight:650}p{white-space:pre-line}.row>*{min-width:0;max-width:100%}button{overflow-wrap:anywhere}dialog form p{color:#ae371e}section{min-width:0}.stamp{font:600 13px monospace;color:#594695}.hero h1{max-width:75%}
+@media(max-width:760px){header{padding:12px 14px}nav{order:3;width:100%;gap:0;justify-content:space-between}nav button{padding:11px 8px;font-size:13px}main{padding:18px 13px 70px}.grid{display:block}article,.hero,dialog{padding:18px}.hero svg{opacity:.32}.stats{gap:15px}.stats small{font-size:12px}.stats b{font-size:22px}.hero h1{max-width:100%}form{grid-template-columns:1fr}.login{margin:7vh auto}.bar{gap:7px}}
+@media(max-width:760px){.hero svg{opacity:.19}.hero h1{font-size:clamp(25px,7.6vw,32px)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stats small{font-size:11px}.line button{margin-top:4px}}
+.planner h1{font-size:39px;margin:0}.planner>.row:nth-child(2){margin:18px 0 0;border-bottom:1px solid #d9d9d2;padding-bottom:10px}.views{display:flex;gap:4px}.views button,.filters button,.filters select,.period button{background:transparent;color:#575a55;border-radius:8px;padding:9px 13px;font-size:14px}.views .chosen,.filters .active{background:#202321;color:#fff}.filters select,.filters button,.period button{border:1px solid #dedfd9;background:white;color:#242724;width:auto;margin:0}.filters .active{background:#dcf8c0}.period{margin:18px 0}.period button{padding:7px 11px}.period .bar{gap:5px}.period strong{margin-left:8px;font-size:15px}.period small{margin-right:8px}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.s0{--wash:#e1e3df;--ink:#676e64}.s1{--wash:#dbeaff;--ink:#3267ac}.s2{--wash:#eae1ff;--ink:#7350aa}.s3{--wash:#ffded3;--ink:#ad4428}.s4{--wash:#d8f3d9;--ink:#287742}.lane{background:#ecece7;padding:9px;border-radius:14px;min-height:300px}.lane>.row{gap:1px;margin:2px 0 12px}.pill{font-size:12px;font-weight:650;background:var(--wash);color:var(--ink);padding:5px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}.pill:before,.dots i{content:'';background:var(--ink);width:7px;height:7px;border-radius:50%}.quick,.num,.add{background:transparent;border-radius:7px;color:#666b63;padding:4px 7px}.quick{font-size:19px}.quick:hover,.num:hover,.add:hover{background:white}.add{font-weight:500;font-size:13px;width:100%;text-align:left;padding:9px}.tile{background:white;border:1px solid #e2e2dd;box-shadow:0 2px 3px #151a1506;border-radius:10px;padding:13px;cursor:grab;overflow-wrap:anywhere}.lane .tile{margin-bottom:9px}.tile button,.event button{background:none;display:block;text-align:left;padding:0;border-radius:0;width:100%;font-size:14px;line-height:1.4;cursor:grab}.tile .subject{font-weight:650}.tile .ref,.tile small{font-size:12px;color:#696966;margin-top:8px;font-weight:500}.tile button:hover{text-decoration:underline}.tile .pill{margin-bottom:7px}.meta{display:flex;justify-content:space-between;gap:5px;align-items:center;font-size:12px;color:#666;margin-top:16px;flex-wrap:wrap}.person{background:#eef4e1;color:#42532b;border-radius:6px;padding:3px 6px}.mentor{background:#f2edff;color:#5b448a}.late{color:#aa3a1e}.hint{margin:12px 0 25px;font-size:13px;color:#646761}.summary{padding:18px 22px;background:#202321;color:white;border-radius:14px}.summary small{color:#eee}.summary small b{color:#c8fb85;font-size:18px;margin-right:5px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#dedfd9;gap:1px;border:1px solid #dedfd9;border-radius:14px;overflow:hidden;margin-bottom:9px}.calendar>b{text-align:center;font-size:12px;padding:7px;background:#eeeee9}.cell{min-height:95px;background:white;padding:5px}.outside{background:#f3f3ef}.now .num{background:#202321;color:#c8fb85}.event{background:var(--wash);border-left:3px solid var(--ink);border-radius:4px;margin-top:3px}.event button{font-size:12px;padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dots{display:none}.agenda{background:white;border:1px solid #dedfd9;border-radius:14px}.day{display:flex;align-items:flex-start;padding:12px;gap:12px}.day+.day{border-top:1px solid #eee}.day .num{width:75px;padding:9px 4px}.dayitems{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;min-width:0}.dayitems small{padding:6px}.dayitems .tile{background:#fafaf8}.over{outline:2px solid #63863b;outline-offset:-2px;background:#ebf8dd}
+@media(max-width:980px){.board{grid-template-columns:repeat(5,210px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.lane{scroll-snap-align:start}}
+@media(max-width:700px){.views{width:100%;justify-content:space-between}.views button{padding:10px 9px;font-size:13px}.planner h1{font-size:31px}.period strong{font-size:13px;margin-left:3px}.period button{font-size:13px}.cell{padding:4px 0;min-height:62px}.cell .quick,.event{display:none}.cell>.row{justify-content:center}.dots{background:transparent;display:flex;justify-content:center;gap:2px;flex-wrap:wrap;width:100%;padding:5px;min-height:20px}.day{gap:5px;padding:8px}.day .num{width:60px}.board{grid-template-columns:repeat(5,72vw);scroll-snap-type:x mandatory}.summary .row{display:grid;grid-template-columns:1fr 1fr}.summary .row>b{grid-column:1/-1}.summary small{font-size:12px}}
+@media(min-width:850px){
+.compact .dayitems{display:flex;flex-direction:column;gap:4px}.compact .day{padding:8px;align-items:center}.compact .tile{display:flex;align-items:center;gap:12px;padding:7px 12px;box-shadow:none;border:none}.compact .tile .pill,.compact .tile .meta,.compact .tile .ref{margin:0}.compact .tile .pill{min-width:110px}.compact .tile .subject{flex:1}.compact .tile .ref{width:auto;max-width:155px}.compact .tile .meta{min-width:128px}.compact .tile small{display:none}
+}
+
+dialog:has(.templates){width:min(96%,900px);max-height:92dvh}
+.templates h2{margin:0;font-size:22px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.choices button{border-radius:13px;text-align:left;padding:18px;background:#f3f3ee}
+.choices button:hover{background:#c8fb85}
+.draftTask{display:grid;grid-template-columns:minmax(0,1fr) 115px 164px 98px;align-items:center;gap:12px;border-top:1px solid #dedfd9;padding:11px 0}
+.draftTask textarea{height:81px;resize:vertical;line-height:1.3;font-size:14px}
+.draftTask input,.draftTask select{padding:9px 6px;font-size:14px}
+.draftTask input[type=checkbox]{display:inline-block;width:17px;height:17px;accent-color:#354b2b;vertical-align:middle;margin:0}
+.draftTask .bar{gap:5px}
+.draftTask button{padding:6px;color:#94432c}
+.confirmBar{background:white;position:sticky;bottom:-25px;padding:10px 0 14px;border-top:1px solid #ddd}
+.confirmBar #err{font-size:14px;margin:4px 0;overflow-wrap:anywhere;max-height:72px;overflow:auto}
+.templates button:disabled{opacity:.45;cursor:default}
+@media(max-width:720px){
+ .choices{grid-template-columns:1fr}
+ .draftTask{grid-template-columns: minmax(0,1fr) minmax(140px,1.2fr);gap:7px}
+ .draftName,.draftTask .bar{grid-column:1/-1}
+ .draftTask .bar{justify-content:space-between}
+ .confirmBar{bottom:-18px}
+ .templates input,.templates select,.templates textarea{font-size:16px}
+ .templates textarea{height:94px}
+ .templates{scroll-margin:12px}
+ dialog:has(.templates){scroll-padding-bottom:145px}
+}
+</style><body><div id="root"></div><dialog id="modal"></dialog><output hidden id="toast"></output><script>const $=s=>document.querySelector(s),root=$('#root'),modal=$('#modal'),toast=$('#toast')
+let rows=[],role='',page=0,focusId=0,actions=[],timer,activation=location.hash.slice(1).split('/')
+
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const all=k=>rows.filter(r=>r.kind===k),by=id=>rows.find(r=>r.id==id),name=id=>by(id)?.title||'',versions=t=>all('version').filter(v=>v.track==t).reverse(),vn=v=>name(v.track)+' · V'+(versions(v.track).indexOf(v)+1)
+const date=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota'}).format(d),today=()=>date(new Date()),plus=(s,n)=>new Date(Date.parse(s)+86400000*n).toISOString().slice(0,10),monday=s=>plus(s,-((new Date(s).getUTCDay()+6)%7)),week=()=>monday(cursor),short=s=>new Date(s+'T12:00Z').toLocaleDateString('es-CO',{day:'numeric',month:'short',timeZone:'America/Bogota'}),time=s=>[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
+const brand='<div class="brand"><span class="logo">'+[12,24,34,18,9].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</span>Pulso</div>'
+const wave='<svg viewBox="0 0 360 160" preserveAspectRatio="none">'+Array.from({length:90},(_,i)=>{let h=(12+Math.abs(Math.sin(i*.122))*110)*(.35+.65*Math.abs(Math.cos(i*1.9)));return '<rect rx="2" x="'+i*4+'" y="'+(80-h/2)+'" width="2.5" height="'+h+'" fill="'+(i<47?'#c8fb85':'#b7a0ff')+'"/>'}).join('')+'</svg>'
+function btn(t,fn,c=''){return '<button type="button" class="'+c+'" data-act="'+(actions.push(fn)-1)+'">'+esc(t)+'</button>'}
+document.addEventListener('click',e=>{let a=e.target.dataset.act;if(a!=null)Promise.resolve().then(actions[a]).catch(error)})
+function error(e){if(modal.open){$('#err').textContent=e.message;return}toast.hidden=false;toast.textContent=e.message;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,5000)}
+async function refresh(){let s=await api('state');role=s.role;rows=s.rows;render()}
+function go(p,id=0){page=p;focusId=id;render();scrollTo(0,0)}
+const tag=(s,c='')=>'<span class="tag '+c+'">'+esc(s)+'</span>',row=(a,b='')=>'<div class="row">'+a+b+'</div>',line=s=>'<div class="line">'+s+'</div>',empty=s=>'<p class="muted">'+esc(s)+'</p>',card=(title,body,action='')=>'<article>'+row('<h2>'+esc(title)+'</h2>',action)+body+'</article>',hero=(t,b='')=>'<div class="hero">'+wave+'<small>ESTUDIO PRIVADO　/　BOGOTÁ</small><h1>'+esc(t)+'</h1>'+b+'</div>'
+const stages=['Idea','Producción','Revisión','Ajustes','Listo para DJ','En prueba','Aprobado','Publicado','Archivado'],scores=['groove','identity','hook','dj','mix','structure'],labels={title:'Nombre',who:'Responsable',due:'Fecha límite',status:'Estado',track:'Track',set:'Set',tag:'Etiqueta',priority:'Prioridad',wins:'Logros',pending:'Pendientes',help:'Ayuda solicitada',next:'Próxima acción',date:'Fecha',consistency:'Constancia',autonomy:'Autonomía',evolution:'Evolución musical',type:'Tipo',stage:'Etapa',bpm:'BPM',key:'Tonalidad',ref:'Referencia',samples:'Situación de samples',decision:'Decisión',file:'Audio privado · hasta 300 MB',note:'Comentario',sec:'Tiempo (mm:ss)',version:'Versión',groove:'Groove',identity:'Identidad',hook:'Gancho',dj:'Uso en cabina',mix:'Mezcla',structure:'Estructura',place:'Lugar',link:'Enlace',moment:'Momento del set',transition:'Transición',response:'Respuesta observada',feedback:'Feedback externo',likes:'Qué me gusta',different:'Qué haría diferente',experiment:'Qué probar',resource:'Recursos propios',keep:'Qué conservar',discard:'Qué descartar'}
+const schema={
+ task:['Tarea','title! who! due! status priority tag track set'],goal:['Meta a 90 días','title! due! status'],close:['Cierre semanal','wins* pending* help* next!'],month:['Revisión mensual','date! consistency* autonomy* evolution*!'],track:['Ficha del track','title! type stage bpm key ref samples decision next'],version:['Subir versión','file! note*'],comment:['Comentar','sec! note*!'],resolve:['Resolver con versión','version!'],rating:['Valoración · 1 a 5',scores.map(s=>s+'!').join(' ')+' note*'],set:['Set o práctica','title! date! type place link file'],test:['Prueba en set','set! version! moment transition response* feedback* next'],dna:['ADN sonoro','title! link likes* different* experiment* resource track keep discard']}
+async function save(kind,data,old={}){return api('save',{kind,data,id:old.id,rev:old.rev})}
+function edit(k,r={},extra={}){
+ const [title,fields]=schema[k],v={who:'Artista',date:today(),due:k==='goal'?plus(today(),90):page===0?cursor:today(),...r,...extra}
+ const opts={type:k==='set'?['Casa','Escuela','Theatron','Otro']:['Original','Idea','DJ tool'],stage:stages,who:['Artista','Manager'],status:['Pendiente','En curso','Bloqueada','En revisión','Hecha'],priority:[['0','Normal'],['1','★ Prioridad semanal']],tag:[...new Set(['General',...library.map(item=>item[1])])],track:all('track').map(x=>[x.id,x.title]),set:all('set').map(x=>[x.id,x.title+' · '+x.date]),version:all('version').filter(x=>k!=='resolve'||(x.track===by(by(extra.comment).version).track&&x.id>=+by(extra.comment).version)).map(x=>[x.id,vn(x)])}
+ modal.innerHTML='<form>'+row('<h2>'+title+'</h2>',btn('Cerrar',()=>modal.close()))+fields.split(' ').map(f=>{
+ let key=f.replace(/[*!]/g,''),required=f.includes('!'),area=f.includes('*'),val=esc(v[key]),choices=opts[key]||(scores.includes(key)?['1','2','3','4','5']:null),attrs=' name="'+key+'" '+(required?'required':'')
+ const type=['due','date'].includes(key)?'date':key==='link'?'url':key==='file'?'file':'text'
+ return '<label class="'+(area||['title','file','version','next'].includes(key)?'wide':'')+'">'+labels[key]+(required?' *':'')+(choices?'<select'+attrs+'>'+(['track','set','version',...scores].includes(key)?'<option value="">Seleccionar</option>':'')+choices.map(c=>{let [i,t]=Array.isArray(c)?c:[c,c];return '<option value="'+esc(i)+'" '+(i==v[key]?'selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select>':area?'<textarea maxlength="4000"'+attrs+'>'+val+'</textarea>':'<input type="'+type+'" '+(type==='file'?'accept="audio/*"':'value="'+val+'" maxlength="500"')+attrs+'>')+'</label>'
+ }).join('')+'<p id="err" class="wide"></p><button class="primary wide" type="submit">Guardar</button></form>'
+ modal.showModal()
+ const form=modal.querySelector('form'),submit=form.querySelector('[type=submit]')
+ form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;submit.textContent='Guardando…'
+ try{
+ let d={...extra,...Object.fromEntries(new FormData(form))}
+ if(k==='task')d.week=monday(d.due)
+ if(k==='comment'){if(!/^\d+:[0-5]\d$/.test(d.sec))throw Error('Usa minutos y segundos, por ejemplo 00:42');let [m,s]=d.sec.split(':');d.sec=String(+m*60 + +s)}
+ if(d.file instanceof File){if(d.file.size)d.file=(await api('upload',d.file)).id;else delete d.file}
+ let result=await save(k,d,r)
+ if(['track','set'].includes(k))focusId=result.id
+ if(k==='task'){page=0;focusId=0;cursor=d.due;if(owner!=='Todos'&&owner!==d.who)owner='Todos';if(d.priority!=='1')starred=false}
+ modal.close();await refresh()
+ }catch(e){error(e)}finally{submit.disabled=false;submit.textContent='Guardar'}}
+}
+const info=(r,keys)=>keys.split(' ').filter(k=>r[k]).map(k=>'<p><small>'+labels[k]+'　</small>'+esc(r[k])+'</p>').join(''),editBtn=r=>btn('Editar',()=>edit(r.kind,r)),openTrack=id=>btn('♫ '+name(id),()=>go(1,+id)),openSet=id=>btn(name(id),()=>go(2,+id)),details=(title,s)=>'<details><summary>'+esc(title)+'</summary>'+s+'</details>',audio=v=>'<audio controls preload="metadata" id="a'+v.id+'" src="'+media[v.file]+'"></audio>',link=r=>/^https?:\/\//i.test(r.link)?'<p><a target="_blank" rel="noopener" href="'+esc(r.link)+'">Abrir enlace ↗</a></p>':''
+function task(r){return line(row('<b>'+(r.priority==='1'?'★ ':'')+esc(r.title)+'</b>',btn(r.status,()=>edit('task',r),r.status==='Hecha'?'ok':r.status==='Bloqueada'||r.due<today()?'warn':''))+'<small>'+esc(r.who)+' · '+short(r.due)+' · '+esc(r.tag)+'</small> '+(r.track?openTrack(r.track):'')+(r.set?openSet(r.set):''))}
+const resolution=c=>all('resolve').find(x=>x.comment==c.id),comments=v=>all('comment').filter(c=>c.version==v.id)
+let cursor=today(),view='Kanban',owner='Todos',anyDate=false,starred=false,dragId
+const states=['Pendiente','En curso','En revisión','Bloqueada','Hecha']
+const days=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']
+function jump(d,v=view){cursor=d;view=v;render()}
+function shift(n){
+ if(view!=='Calendario')return jump(plus(cursor,n*(view==='Día'?1:7)))
+ let d=new Date(cursor.slice(0,7)+'-01')
+ d.setUTCMonth(d.getUTCMonth()+n)
+ jump(d.toISOString().slice(0,10))
+}
+function newTask(d=cursor,status='Pendiente',priority=starred?'1':'0'){
+ edit('task',{}, {due:d,status,priority,who:owner==='Todos'?role:owner})
+}
+function tile(t,mini=false){
+ const idx=states.indexOf(t.status),done=idx===4,late=!done&&t.due<today()
+ const title=(t.priority==='1'?'★ ':'')+t.title
+ const attr=' draggable="true" data-task="'+t.id+'" title="'+esc(title+' · '+t.status+' · '+t.who)+'"'
+ if(mini)return '<div'+attr+' class="event s'+idx+'">'+btn(title,()=>edit('task',t))+'</div>'
+ return '<div'+attr+' class="tile s'+idx+'">'+
+ (view==='Kanban'?'':'<span class="pill">'+esc(t.status)+'</span>')+
+ btn(title,()=>edit('task',t),'subject')+
+ (t.track?btn('♫ '+name(t.track),()=>go(1,+t.track),'ref'):'')+
+ (t.set?btn('◉ '+name(t.set),()=>go(2,+t.set),'ref'):'')+
+ (t.tag&&t.tag!=='General'?'<small>'+esc(t.tag)+'</small>':'')+
+ '<div class="meta"><span class="person '+(t.who==='Manager'?'mentor':'')+'">'+esc(t.who)+'</span><span class="'+(late?'late':'')+'">'+(late?'! ':'')+(t.due===today()?'Hoy':short(t.due))+'</span></div></div>'
+}
+const firstWeekTasks=[
+ [0,'Manager','Compartir el cuestionario y reservar 45 min para la reunión de arranque'],
+ [1,'Artista','Responder el cuestionario y proponer una meta para los 90 días',true],
+ [2,'Artista','Contar proyectos por etapa y subir a Música dos demos, una representativa y otra por terminar',true],
+ [2,'Artista','Guardar dos referencias en ADN sonoro con minuto y una idea para probar'],
+ [3,'Manager','Leer las respuestas y comentar un momento concreto de cada demo en Música'],
+ [3,'Artista','Confirmar con la escuela las condiciones de práctica en Theatron o anotar qué falta confirmar'],
+ [4,'Artista','Registrar en Sets una mezcla de 5 minutos en casa y vincular la versión probada',true],
+ [4,'Manager','Revisar juntos el set y registrar la meta, los horarios y la próxima entrega en el cierre semanal']
+]
+const library=[
+ ['Inicio del proyecto','Inicio',firstWeekTasks],
+ ['Producción de un track original','Producción',[
+  [0,'Artista','Definir el momento del set y elegir dos referencias'],
+  [1,'Artista','Guardar un loop de 16 compases con un motivo propio'],
+  [3,'Artista','Completar el arreglo y subir V1 a Música',true],
+  [4,'Manager','Escuchar V1 y comentar dos momentos concretos',true],
+  [6,'Artista','Subir V2 y documentar los cambios y los samples',true]]],
+ ['ADN sonoro','ADN sonoro',[
+  [0,'Artista','Guardar dos referencias con minuto exacto en ADN sonoro'],
+  [1,'Artista','Grabar una textura propia y crear dos variantes en Ableton',true],
+  [2,'Manager','Comparar las variantes a igual volumen y explicar qué distingue a cada una'],
+  [3,'Artista','Anotar qué conservar y aplicar el recurso a una demo',true]]],
+ ['Preparación de un DJ set','DJ',[
+  [0,'Artista','Definir duración, público y recorrido de energía'],
+  [1,'Artista','Preparar la selección y marcar entradas y salidas del track propio'],
+  [2,'Artista','Ensayar dos transiciones y grabar el set',true],
+  [3,'Manager','Señalar un acierto y una transición para repetir con su minuto'],
+  [4,'Artista','Subir el set ajustado y registrar qué versión sonó',true]]],
+ ['Validación de un track','Validación',[
+  [0,'Artista','Subir la versión de prueba y formular una pregunta de escucha'],
+  [1,'Manager','Valorar la demo y comentar el minuto que requiere un ajuste',true],
+  [2,'Artista','Grabar una transición con la demo entre dos referencias',true],
+  [3,'Artista','Registrar la prueba en Sets y anotar la próxima acción'],
+  [4,'Manager','Acordar si ajustar, aprobar o archivar el track',true]]],
+ ['Prácticas en Theatron','DJ',[
+  [0,'Artista','Confirmar con la escuela el horario, la sala y los permisos'],
+  [1,'Artista','Preparar la biblioteca y una copia de respaldo'],
+  [2,'Artista','Realizar la práctica autorizada o ensayar en casa',true],
+  [3,'Artista','Registrar el set, las transiciones y las observaciones en Pulso'],
+  [4,'Manager','Revisar los aprendizajes y elegir un ejercicio de cabina',true]]],
+ ['Creación de contenido','Contenido',[
+  [0,'Artista','Elegir un fragmento y definir qué mostrar del proceso'],
+  [1,'Artista','Grabar y editar un clip del estudio a la cabina',true],
+  [2,'Manager','Revisar créditos, permisos y privacidad con el artista'],
+  [3,'Artista','Decidir si publicar o guardar el clip y registrar el resultado',true]]],
+ ['Campaña de DJ Support','Promoción',[
+  [0,'Manager','Proponer tres DJs afines y explicar por qué encaja el track'],
+  [1,'Artista','Preparar un enlace privado y definir qué se puede compartir',true],
+  [2,'Manager','Con aprobación del artista, enviar mensajes personalizados',true],
+  [7,'Manager','Registrar respuestas y distinguir descargas de pruebas reales'],
+  [8,'Artista','Decidir qué ajustar con el feedback recibido']]],
+ ['Preparación de lanzamiento','Lanzamiento',[
+  [0,'Artista','Confirmar versión final y preparar audio y metadatos',true],
+  [1,'Manager','Verificar créditos, acuerdos y permisos de samples',true],
+  [3,'Artista','Preparar portada y fragmento promocional'],
+  [4,'Manager','Comparar sello y distribución independiente y proponer fechas'],
+  [6,'Artista','Aprobar el material y acordar si se programa el lanzamiento',true]]],
+ ['Evaluación mensual','Revisión',[
+  [0,'Artista','Resumir avances, bloqueos y decisiones tomadas por cuenta propia'],
+  [1,'Manager','Revisar compromisos, sets y oportunidades del mes'],
+  [2,'Artista','Comparar dos versiones y elegir una mejora audible'],
+  [3,'Manager','Completar juntos la revisión mensual en Pulso',true],
+  [4,'Artista','Definir las próximas tres prioridades con fechas',true]]]
+]
+function templatePicker(){
+ modal.innerHTML='<section class="templates">'+row('<h2>Plantillas de trabajo</h2>',btn('Cerrar',()=>modal.close()))+
+ '<small>Elige un plan. Podrás cambiar cada tarea antes de asignarla.</small><div class="choices">'+
+ library.map(([title,,tasks],i)=>btn(title+' ('+tasks.length+')',()=>draftTasks(i))).join('')+'</div></section>'
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function draftTasks(index){
+ const [title,tagName,defaultTasks]=library[index]
+ let start=cursor<today()?today():cursor
+ if(index===0&&monday(start)!==start)start=plus(monday(start),7)
+ const scope=k=>'<label>'+labels[k]+' opcional<select name="'+k+'"><option value="">Sin vincular</option>'+all(k).map(x=>'<option value="'+x.id+'">'+esc(x.title)+(k==='set'?' · '+esc(x.date):'')+'</option>').join('')+'</select></label>'
+ modal.innerHTML='<form class="templates">'+row('<h2>'+esc(title)+'</h2>','<button type="button" id="back">Volver</button>')+
+ '<label class="wide">Fecha de inicio<input type="date" min="2000-01-01" max="2099-12-31" name="start" required value="'+start+'"></label><small class="wide">Si cambias el inicio, todas las fechas se desplazan el mismo número de días. Los vínculos aplican al grupo completo.</small>'+
+ scope('track')+scope('set')+'<div class="wide" id="batch"></div><button type="button" class="wide" id="extra">+ Añadir tarea</button>'+
+ '<div class="wide confirmBar"><small id="counts"></small><p id="err" role="alert"></p>'+row('<button type="button" id="cancel">Cancelar</button>','<button class="primary" type="submit"></button>')+'</div></form>'
+ const form=modal.querySelector('form'),batch=$('#batch'),submit=form.querySelector('[type=submit]'),dateInput=form.elements.start
+ let saving=false,dirty=false
+ const abandon=()=>!saving&&(!dirty||confirm('¿Descartar los cambios de esta plantilla?'))
+ $('#back').onclick=()=>{if(abandon())templatePicker()}
+ $('#cancel').onclick=()=>{if(abandon())modal.close()}
+ modal.oncancel=e=>{if(form.isConnected&&!abandon())e.preventDefault()}
+ modal.onclose=()=>{modal.oncancel=null;modal.onclose=null}
+ function add(name,who,due,priority){
+  const el=document.createElement('div')
+  el.className='draftTask'
+  el.innerHTML='<label class="draftName">Tarea<textarea required maxlength="500" rows="2"></textarea></label><label>Responsable<select><option>Artista</option><option>Manager</option></select></label><label>Fecha límite<input required type="date" min="2000-01-01" max="2100-12-31"></label><div class="bar"><label><input type="checkbox"> Prioridad</label><button type="button" class="plain">Quitar</button></div>'
+  el.querySelector('textarea').value=name
+  el.querySelector('select').value=who
+  el.querySelector('[type=date]').value=due
+  el.querySelector('[type=checkbox]').checked=priority
+  el.querySelector('button').onclick=()=>{el.remove();dirty=true;update()}
+  batch.append(el)
+  return el
+ }
+ function collect(){
+  return [...batch.children].map(el=>{
+   const due=el.querySelector('[type=date]').value
+   return {title:el.querySelector('textarea').value.trim(),who:el.querySelector('select').value,due,week:due?monday(due):'',priority:el.querySelector('[type=checkbox]').checked?'1':'0',tag:tagName,status:'Pendiente',track:form.elements.track.value,set:form.elements.set.value}
+  })
+ }
+ const key=t=>JSON.stringify([t.title.trim().toLowerCase(),t.due,t.who,String(t.track||''),String(t.set||'')])
+ const existing=()=>all('task')
+ function update(){
+  const tasks=collect(),seen=new Set(existing().map(key)),counts=new Map()
+  let issue=tasks.length?'':'Añade al menos una tarea.'
+  for(const t of [...existing(),...tasks]){
+   if(t.priority==='1')counts.set(t.week,(counts.get(t.week)||0)+1)
+  }
+  for(const t of tasks){
+   if(!t.title||!t.due){issue='Completa el nombre y la fecha de cada tarea.';break}
+   if(seen.has(key(t))){issue='Ya existe o se repite «'+t.title+'» para esa persona y fecha. Quita la copia o edítala.';break}
+   seen.add(key(t))
+   if(counts.get(t.week)>3)issue='Máximo tres prioridades en la semana del '+short(t.week)+', incluidas las del tablero.'
+  }
+  const a=tasks.filter(t=>t.who==='Artista').length
+  $('#counts').textContent='Artista '+a+' · Manager '+(tasks.length-a)+' · Prioridades '+tasks.filter(t=>t.priority==='1').length
+  $('#err').textContent=issue
+  submit.disabled=saving||!!issue
+  submit.textContent=saving?'Asignando…':'Asignar tareas ('+tasks.length+')'
+  return !issue
+ }
+ const available=new Map()
+ for(const [offset,who,name,star] of defaultTasks){
+  const due=plus(start,offset),w=monday(due)
+  if(!available.has(w))available.set(w,3-existing().filter(t=>t.week===w&&t.priority==='1').length)
+  const priority=!!star&&available.get(w)>0
+  if(priority)available.set(w,available.get(w)-1)
+  add(name,who,due,priority)
+ }
+ form.oninput=()=>{dirty=true;update()}
+ dateInput.onchange=()=>{
+  if(!dateInput.validity.valid)return
+  const delta=(Date.parse(dateInput.value)-Date.parse(start))/86400000
+  for(const field of batch.querySelectorAll('[type=date]'))if(field.value)field.value=plus(field.value,delta)
+  start=dateInput.value;dirty=true;update()
+ }
+ $('#extra').onclick=()=>{dirty=true;add('',role,start,false).querySelector('textarea').focus();update()}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(saving||!update())return
+  const tasks=collect()
+  saving=true;form.inert=true;update()
+  try{
+   const state=await api('state')
+   rows=state.rows
+   if(!update())return
+   for(const t of tasks){
+    const result=await save('task',t)
+    rows.push({...t,id:result.id,kind:'task'})
+    batch.firstElementChild.remove()
+   }
+   cursor=tasks.map(t=>t.due).sort()[0];owner='Todos';starred=false;anyDate=false;view='Semana'
+   modal.close();render();await refresh()
+  }catch(err){
+   if(!modal.open){error(err);return}
+   const done=tasks.length-batch.children.length
+   saving=false;update()
+   $('#err').textContent=done+' guardadas. Revisa las restantes. '+err.message
+   return
+  }finally{
+   saving=false;form.inert=false
+   if(modal.open)submit.textContent='Asignar tareas ('+batch.children.length+')'
+  }
+ }
+ update();modal.scrollTop=0
+}
+function planner(){
+ const w=monday(cursor),month=cursor.slice(0,7),board=view==='Kanban',calendar=view==='Calendario',daily=view==='Día',global=board&&anyDate
+ const pool=all('task').filter(t=>(owner==='Todos'||t.who===owner)&&(!starred||t.priority==='1')).sort((a,b)=>a.due.localeCompare(b.due)||b.priority-a.priority)
+ const list=pool.filter(t=>global||(daily?t.due===cursor:calendar?t.due.startsWith(month):t.week===w))
+ const textDate=new Date(cursor+'T12:00Z').toLocaleDateString('es-CO',{timeZone:'America/Bogota',month:'long',year:'numeric',...(daily?{day:'numeric',weekday:'long'}:{})})
+ const heading=global?'Todas las fechas':daily||calendar?textDate:short(w)+' – '+short(plus(w,6))+' · '+plus(w,6).slice(0,4)
+ let result='<div class="planner">'+row('<h1>Tareas</h1>','<div class="bar">'+btn('Plantillas',templatePicker,'accent')+btn('+ Tarea',()=>newTask(),'primary')+'</div>')+
+ row('<div class="views">'+['Kanban','Semana','Día','Calendario'].map(v=>btn(v,()=>jump(cursor,v),v===view?'chosen':'')).join('')+'</div>',
+ '<div class="bar filters">'+btn('★ Prioridades',()=>{starred=!starred;render()},starred?'active':'')+'<select id="owner" aria-label="Responsable">'+['Todos','Artista','Manager'].map(o=>'<option '+(owner===o?'selected':'')+'>'+o+'</option>').join('')+'</select></div>')+
+ '<div class="row period"><div class="bar">'+(global?'':btn('‹',()=>shift(-1))+btn('Hoy',()=>jump(today()))+btn('›',()=>shift(1)))+'<strong>'+esc(heading)+'</strong></div><div class="bar"><small>'+list.filter(t=>t.status==='Hecha').length+' de '+list.length+' hechas</small>'+(board?btn(global?'Ver semana':'Todas las fechas',()=>{anyDate=!anyDate;render()}):'')+'</div></div>'
+ if(board)result+='<div class="board">'+states.map((s,i)=>{
+ let items=list.filter(t=>t.status===s)
+ return '<section class="lane s'+i+'" data-status="'+s+'">'+row('<span class="pill">'+s+' · '+items.length+'</span>',btn('+',()=>newTask(cursor,s),'quick'))+items.map(t=>tile(t)).join('')+btn('+ Añadir tarea',()=>newTask(cursor,s),'add')+'</section>'
+ }).join('')+'</div>'
+ else if(calendar){
+ let start=monday(month+'-01')
+ let n=35
+ if(plus(start,35).startsWith(month))n=42
+ result+='<div class="calendar">'+days.map(d=>'<b>'+d+'</b>').join('')+Array.from({length:n},(_,i)=>{
+ const d=plus(start,i),items=pool.filter(t=>t.due===d)
+ return '<section data-due="'+d+'" class="cell '+(d.startsWith(month)?'':'outside')+' '+(d===today()?'now':'')+'">'+row(btn(String(+d.slice(-2)),()=>jump(d,'Día'),'num'),btn('+',()=>newTask(d),'quick'))+items.map(t=>tile(t,true)).join('')+'<button class="dots" data-act="'+(actions.push(()=>jump(d,'Día'))-1)+'">'+items.map(t=>'<i class="s'+states.indexOf(t.status)+'"></i>').join('')+'</button></section>'
+ }).join('')+'</div><small>Pulsa el número del día para ver sus tareas.</small>'
+ }else result+='<div class="agenda '+(daily?'':'compact')+'">'+Array.from({length:daily?1:7},(_,i)=>{
+ const d=daily?cursor:plus(w,i),items=list.filter(t=>t.due===d)
+ return '<section data-due="'+d+'" class="day '+(d===today()?'now':'')+'">'+btn(days[daily?(new Date(d).getUTCDay()+6)%7:i]+' '+Number(d.slice(-2)),()=>jump(d,'Día'),'num')+'<div class="dayitems">'+(items.map(t=>tile(t)).join('')||'<small>Sin tareas</small>')+'</div>'+btn('+',()=>newTask(d),'quick')+'</section>'
+ }).join('')+'</div>'
+ return result+'<p class="hint">Pulsa una tarea para editarla.'+(daily?'':' En computador puedes arrastrarla a '+(board?'otro estado.':'otra fecha.'))+'</p></div>'
+}
+document.addEventListener('change',e=>{if(e.target.id==='owner'){owner=e.target.value;render()}})
+const target=e=>e.target.closest('[data-status],[data-due]')
+document.addEventListener('dragstart',e=>{
+ const element=e.target.closest('[data-task]')
+ if(!element)return
+ dragId=+element.dataset.task
+ e.dataTransfer.setData('text/plain',String(dragId))
+ e.dataTransfer.effectAllowed='move'
+})
+function clean(){document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))}
+document.addEventListener('dragover',e=>{if(dragId&&target(e)){e.preventDefault();clean();target(e).classList.add('over')}})
+document.addEventListener('dragend',()=>{clean();dragId=null})
+document.addEventListener('drop',async e=>{
+ const dest=target(e),t=by(dragId)
+ if(!dest||!t)return
+ e.preventDefault();clean();dragId=null
+ const {status,due}=dest.dataset
+ try{await save('task',status?{status}:{due,week:monday(due)},t);if(due)cursor=due;await refresh()}catch(err){error(err)}
+})
+
+function weekly(){
+ const w=week(),tasks=all('task').filter(t=>t.week===w).sort((a,b)=>b.priority-a.priority||a.due.localeCompare(b.due)),done=tasks.filter(t=>t.status==='Hecha').length,urgent=all('task').filter(t=>t.status!=='Hecha'&&(t.status==='Bloqueada'||t.due<today()||t.status==='En revisión')),listen=all('track').filter(t=>{let v=versions(t.id).at(-1);return t.stage==='Revisión'||(v&&v.author==='Artista'&&stages.indexOf(t.stage)<4&&![...comments(v),...all('rating').filter(r=>r.version==v.id)].some(r=>r.author==='Manager'))}),unresolved=all('comment').filter(c=>!resolution(c)),closes=all('close')
+ const stats=[[tasks.length?Math.round(100*done/tasks.length)+'%':'—','Cumplimiento'],[all('track').filter(t=>['Aprobado','Publicado'].includes(t.stage)).length,'Terminados'],[all('test').length,'Pruebas'],[listen.length,'Por revisar']]
+ return planner()+ '<div class="summary">'+row('<b>Resumen semanal · '+short(w)+'</b>',stats.map(([n,t])=>'<small><b>'+n+'</b> '+t+'</small>').join(''))+'</div>'+
+ '<div class="grid"><section>'+card('Prioridades · '+tasks.filter(t=>t.priority==='1').length+'/3',tasks.filter(t=>t.priority==='1').map(task).join('')||empty('Elige hasta tres tareas prioritarias para esta semana.'),tasks.filter(t=>t.priority==='1').length<3?btn('+ Prioridad',()=>newTask(cursor,'Pendiente','1')):'')+
+ card('Cierre semanal',closes.slice(0,1).map(c=>line('<b>'+short(c.week)+' · '+esc(c.author)+'</b>'+info(c,'wins pending help next'))).join('')+details('Historial ('+closes.length+')',closes.map(c=>line(esc(c.week)+' · '+c.author+info(c,'wins pending help next'))).join('')),btn('+ Cierre',()=>edit('close',{}, {week:w})))+
+ card('Revisión mensual',empty('Reflexión independiente del porcentaje de tareas.')+all('month').map(c=>details(c.date+' · '+c.author,info(c,'consistency autonomy evolution'))).join(''),btn('+ Revisión',()=>edit('month')))+'</section><section>'+
+ card('Escuchar y resolver',(listen.map(t=>line(openTrack(t.id)+' '+tag('Escuchar'))).join('')+unresolved.map(c=>line(openTrack(by(c.version).track)+' '+time(c.sec)+' · '+esc(c.note))).join('')+urgent.map(task).join(''))||empty('Sin escuchas, bloqueos ni atrasos.'))+
+ card('Metas a 90 días',all('goal').map(g=>line(row('<b>'+esc(g.title)+'</b>',editBtn(g))+esc(g.due)+' · '+esc(g.status))).join('')||empty('Define un resultado para el trimestre.'),btn('+ Meta',()=>edit('goal')))+empty('Cumplimiento semanal por tareas hechas. El resto de cifras abarca todo el proyecto. Terminados incluye aprobados y publicados.')+'</section></div>'
+}
+function versionCard(v){
+ return card(vn(v),'<small>'+v.author+' · '+date(v.created)+'</small>'+audio(v)+info(v,'note')+row(btn('+ Comentar',()=>edit('comment',{}, {version:String(v.id),sec:time(Math.floor($('#a'+v.id).currentTime))}),'primary'),btn('Valorar',()=>edit('rating',{}, {version:String(v.id)})))+
+ comments(v).map(c=>{let z=resolution(c);return line(row(btn(time(c.sec),()=>{const a=$('#a'+v.id);a.currentTime=+c.sec;return a.play()},'stamp'),'<small>'+c.author+'</small>')+'<p>'+esc(c.note)+'</p>'+(z?tag('Resuelto · '+vn(by(z.version))+' · '+z.author,'ok'):btn('Resolver',()=>edit('resolve',{}, {comment:String(c.id)}))))}).join('')+
+ all('rating').filter(r=>r.version==v.id).map(r=>line('<b>'+r.author+' · '+date(r.created)+'</b><p>'+scores.map(k=>labels[k]+' '+esc(r[k])).join(' · ')+'</p>'+info(r,'note'))).join(''))
+}
+function test(r){let v=by(r.version);return line(row('<b>'+esc(vn(v))+'</b>',editBtn(r))+row(page===1?openSet(r.set):openTrack(v.track),'<small>'+esc(by(r.set).date)+'</small>')+info(r,'moment transition response feedback next')+btn('+ Tarea desde feedback',()=>edit('task',{}, {title:r.next||r.feedback||'Ajustar '+name(v.track),track:v.track,set:r.set})))}
+function catalog(){
+ let t=by(focusId),tracks=all('track'),warning=tracks.filter(t=>t.stage==='Producción').length>3?tag('Más de tres en producción · considera terminar uno antes de abrir otro.','warn'):''
+ if(!t)return hero('Música')+row(warning||'<b>Inventario · '+tracks.length+'</b>',btn('+ Track',()=>edit('track'),'primary'))+card('Catálogo',tracks.map(t=>line(row(btn(t.title,()=>go(1,t.id)),tag(t.stage))+'<small>'+esc(t.type)+' · '+versions(t.id).length+' versiones</small>'+info(t,'next'))).join('')||empty('Añade un original, una idea o una DJ tool.'))
+ return row(btn('‹ Música',()=>go(1)),btn('+ Versión',()=>edit('version',{}, {track:String(t.id)}),'primary'))+warning+card(t.title,tag(t.stage)+' '+esc(t.type)+info(t,'bpm key ref samples decision next'),editBtn(t))+'<div class="grid"><section>'+(versions(t.id).reverse().map(versionCard).join('')||empty('Sube V1 para empezar a escuchar.'))+'</section><section>'+card('Pruebas',all('test').filter(r=>by(r.version).track==t.id).map(test).join('')||empty('Registra una prueba desde Sets.'))+card('Tareas',all('task').filter(r=>r.track==t.id).map(task).join(''),btn('+ Tarea',()=>edit('task',{}, {track:String(t.id)})))+card('ADN sonoro',all('dna').filter(r=>r.track==t.id).map(r=>line(esc(r.title)+info(r,'experiment resource keep discard'))).join(''))+'</section></div>'
+}
+function sets(){
+ let s=by(focusId)
+ if(!s)return hero('Sets y prácticas')+card('Sesiones',all('set').map(r=>line(row(openSet(r.id),esc(r.date)+' · '+esc(r.type)))).join('')||empty('Guarda una sesión en casa, escuela o cabina.'),btn('+ Set',()=>edit('set'),'primary'))
+ return btn('‹ Sets',()=>go(2))+card(s.title,tag(s.type)+' '+esc(s.date)+info(s,'place')+link(s)+(s.file?audio(s):''),editBtn(s))+card('Tracks probados',all('test').filter(r=>r.set==s.id).map(test).join('')||empty('Elige la versión que sonó en esta sesión.'),all('version').length?btn('+ Prueba',()=>edit('test',{}, {set:String(s.id)}),'primary'):btn('Sube una versión en Música',()=>go(1)))+card('Tareas',all('task').filter(r=>r.set==s.id).map(task).join(''))
+}
+function dna(){return hero('ADN sonoro')+card('Referentes sugeridos',empty('Latin Core · Latin Bounce · Latin Club')+'<div class="bar">'+['NORO$T','PETERBLUE','Noise Mafia','CRRDR','240 KM/H'].map(title=>btn('+ '+title,()=>edit('dna',{}, {title}))).join('')+'</div>',btn('+ Entrada',()=>edit('dna'),'primary'))+all('dna').map(r=>card(r.title,link(r)+info(r,'likes different experiment resource keep discard')+(r.track?openTrack(r.track):''),editBtn(r))).join('')}
+function render(){
+ actions=[]
+ root.innerHTML='<div style="text-align:center;background:#c8fb85;font-size:13px;padding:6px">Demo · Datos ficticios · Recarga para reiniciar</div><header>'+brand+'<nav>'+['Tareas','Música','Sets','ADN sonoro'].map((n,i)=>btn(n,()=>go(i),i===page?'active':'')).join('')+'</nav><div class="bar">'+tag(role)+btn('Cambiar rol',()=>{user=role==='Manager'?'Artista':'Manager';refresh()},'plain')+'</div></header><main>'+[weekly,catalog,sets,dna][page]()+'</main>'
+}
+const records=[], w=week(),media={}
+let user='Manager'
+function add(kind,data,author='Artista'){
+ const r={kind,id:records.length+1,created:Date.now(),author,...data}
+ records.unshift(r);return String(r.id)
+}
+function beat(v){
+ const rate=22050,n=rate*56,buf=new ArrayBuffer(44+n*2),dv=new DataView(buf)
+ function str(i,s){for(let c of s)dv.setUint8(i++,c.charCodeAt(0))}
+ str(0,'RIFF');dv.setUint32(4,36+n*2,true);str(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,rate,true);dv.setUint32(28,rate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);str(36,'data');dv.setUint32(40,n*2,true)
+ for(let i=0;i<n;i++){
+ let t=i/rate,b=t*140/60,s=Math.floor(b*4),x=b%1,y=b*4%1,f=[220,330,261.63,196,220,392,330,293.66][Math.floor(s/3)%8]
+ let kick=Math.sin(145*x-8*Math.exp(-30*x))*Math.exp(-6*x),hat=(Math.random()-.5)*Math.exp(-12*y)*(s%4===2?.45:.16),synth=Math.sin(6.283*f*y*3/28)*Math.exp(-4*y)*(s%3===0?.3:0),bass=Math.sin(148*x)*Math.sin(x*Math.PI)*(v===1?.21:.32)
+ dv.setInt16(44+i*2,16000*(kick+hat+synth+bass)*Math.min(1,56-t),true)
+ }
+ return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
+}
+const track=add('track',{title:'Bajo la lluvia',stage:'Revisión',type:'Original',bpm:'140',key:'La menor',ref:'Latin Bounce',next:'Escuchar V2 y decidir si el bajo deja espacio al kick.'})
+const t2=add('track',{title:'Calle 72',stage:'Producción',type:'DJ tool',bpm:'145',next:'Extender la intro a 16 compases.'})
+add('track',{title:'Madrugada',stage:'Aprobado',type:'Original',bpm:'138'})
+media.a=beat(1);media.b=beat(2)
+const first=add('version',{track,file:'a',note:'Primer boceto con percusión sincopada.'})
+const comment=add('comment',{version:first,sec:'42',note:'Aquí se pierde el golpe. Prueba acortar el bajo.'},'Manager')
+const version=add('version',{track,file:'b',note:'Acorté el bajo en el segundo drop.'})
+add('resolve',{comment,version})
+add('comment',{version,sec:'42',note:'¿Cómo se siente esta entrada en cabina?'})
+add('rating',{version,groove:'4',identity:'3',hook:'4',dj:'4',mix:'3',structure:'4',note:'La entrada respira mejor.'})
+const set=add('set',{title:'Práctica de transiciones',type:'Casa',date:w,place:'Bogotá'})
+add('test',{set,version,moment:'Minuto 12',transition:'Entrada con filtro',response:'El bajo entra limpio, pero la salida se siente corta.',next:'Probar una salida de 16 compases.'})
+add('goal',{title:'Terminar tres originales para un set propio',due:plus(w,90),status:'En curso'})
+add('dna',{track,title:'Percusión de Latin Bounce',likes:'El diálogo entre el bajo y los tambores.',experiment:'Desplazar la segunda conga una semicorchea.',keep:'El silencio antes del drop.',resource:'Palmas grabadas en casa'})
+add('close',{week:plus(w,-7),wins:'Grabé mi primera prueba de mezcla.',pending:'Revisar la entrada del bajo.',next:'Comparar dos versiones en audífonos.'})
+for(let [title,who,status,d,t] of [['Preparar la intro de Calle 72','Artista','Pendiente',5,t2],['Escuchar V2 y dejar feedback','Manager','En curso',4,track],['Exportar la segunda versión','Artista','Hecha',0,track]])add('task',{title,who,status,due:plus(w,d),track:t,week:w,priority:'1',tag:'General'})
+for(const [title,status,d,who] of [["Grabar un clip del set","Pendiente",6,"Artista"],["Ajustar la salida del drop","En curso",3,"Artista"],["Validar el uso del sample","Bloqueada",3,"Manager"],["Revisar la mezcla en audífonos","En revisión",2,"Manager"],["Grabar prueba en casa","Hecha",0,"Artista"]])add("task",{title,who,status,due:plus(w,d),track,week:w,priority:"0",tag:title.includes("clip")?"Contenido":"General"})
+async function api(path,data){
+ if(path==='state')return {role:user,rows:records.slice()}
+ if(path==='upload'){let id=String(Date.now());media[id]=URL.createObjectURL(data);return {id}}
+ if(path==='save'){
+ const {kind,id,data:d}=data
+ if(kind==='task'&&d.priority==='1'&&records.filter(r=>r.kind==='task'&&r.week===d.week&&r.priority==='1'&&r.id!==id).length>=3)throw Error('Ya hay tres prioridades esta semana.')
+ if(id){Object.assign(by(id),d);return {id}}
+ return {id:+add(kind,d,user)}
+ }
+}
+refresh()
+</script></body></html>

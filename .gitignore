@@ -1,0 +1,15 @@
+datos/
+.DS_Store
+._*
+.env
+.env.*
+*.db*
+*.sqlite*
+*.mp3
+*.wav
+*.m4a
+*.flac
+Artista.txt
+Manager.txt
+node_modules/
+*.log
