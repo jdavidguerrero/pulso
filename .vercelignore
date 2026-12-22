@@ -1,0 +1,10 @@
+datos/
+demo/
+supabase/
+*.md
+*.command
+server.mjs
+test.mjs
+.env*
+node_modules/
+dist/

@@ -13,3 +13,7 @@ Artista.txt
 Manager.txt
 node_modules/
 *.log
+
+dist/
+.vercel/
+supabase/.temp/

@@ -33,3 +33,49 @@ dialog:has(.templates){width:min(96%,900px);max-height:92dvh}
  .templates{scroll-margin:12px}
  dialog:has(.templates){scroll-padding-bottom:145px}
 }
+
+/* Cuestionario compartido */
+dialog:has(.intake){width:min(96%,830px);max-height:93dvh;scroll-padding-bottom:150px}
+.intake h2{margin:0}.intake h3{font-size:23px;margin:20px 0 4px}
+.intake p{color:#515650;margin:6px 0 18px}
+.intake progress{accent-color:#56842d;width:45%}
+.intake .steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.intake .steps button{padding:9px 13px;font-size:13px}
+.intake .question{padding:17px 0;border-top:1px solid #dedfd9;overflow-wrap:anywhere}
+.intake textarea{min-height:92px;line-height:1.5;margin:10px 0;resize:vertical}
+.intake #report{height:45dvh}
+.intake .reply{white-space:pre-wrap;margin:9px 0}
+.intake [type=checkbox]{width:auto;display:inline-block;accent-color:#335517}
+.intakeFoot{background:white;position:sticky;bottom:-25px;border-top:1px solid #dedfd9;padding:12px 0}
+.intakeFoot small{display:block;color:#455438;margin-bottom:7px}
+.intakeFoot .bar{justify-content:flex-end}
+.intake button:disabled{opacity:.5;cursor:default}
+@media(max-width:720px){
+ .intakeFoot{bottom:-18px}
+ .intake .steps{display:grid;grid-template-columns:1fr 1fr}
+ .intake .steps button{font-size:12px;padding:8px}
+ .intakeFoot button{font-size:12px;padding:10px 7px}
+ .intakeFoot .bar{gap:5px}
+}
+
+/* Inicio */
+.studio progress{display:block;accent-color:#53812f;width:100%;margin:12px 0 3px;height:10px}
+.studio .muted{margin:9px 0 0}
+.studio section{min-width:0}
+.studio details{background:white;border:1px solid #e4e5df;border-radius:15px;padding:14px;margin:12px 0}
+.studio details[open]>summary{margin-bottom:14px}
+.studio article .row:first-child{margin-bottom:10px}
+.studio .inbox,.studio .workStart{background:#222522;color:#fff;padding:23px;margin-top:16px;border-radius:22px}
+.inbox article,.inbox details{color:#20211f}
+.inbox button,.workStart button{color:#20211f}
+.inbox button.primary{color:white}
+.inbox small{overflow-wrap:anywhere}
+.studio #clock{display:block;font-variant-numeric:tabular-nums;font-weight:650;font-size:36px;margin:10px 0}
+.studio .inbox .tag{color:#20211f;background:#c8fb85}
+#reportView,#planSource{height:36dvh;line-height:1.5;font-size:14px}
+@media(max-width:740px){.studio .inbox,.studio .workStart{padding:15px}.studio .inbox article{padding:12px}nav{flex-wrap:wrap}}
+.studio h1{letter-spacing:-.036em}
+.studio .workStart h2{margin-bottom:13px}
+.studio .workStart p{color:#e1e5dd}
+.studio .workStart button:not(.accent){background:#f5f5f0}
+.summary+details{margin-top:16px;padding:18px;background:white;border-radius:16px}

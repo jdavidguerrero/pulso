@@ -27,16 +27,33 @@ add('comment',{version,sec:'42',note:'¿Cómo se siente esta entrada en cabina?'
 add('rating',{version,groove:'4',identity:'3',hook:'4',dj:'4',mix:'3',structure:'4',note:'La entrada respira mejor.'})
 const set=add('set',{title:'Práctica de transiciones',type:'Casa',date:w,place:'Bogotá'})
 add('test',{set,version,moment:'Minuto 12',transition:'Entrada con filtro',response:'El bajo entra limpio, pero la salida se siente corta.',next:'Probar una salida de 16 compases.'})
-add('goal',{title:'Terminar tres originales para un set propio',due:plus(w,90),status:'En curso'})
+const demoGoal=add('goal',{start:plus(w,1),title:'Terminar tres originales para un set propio',due:plus(w,90),status:'En curso'})
 add('dna',{track,title:'Percusión de Latin Bounce',likes:'El diálogo entre el bajo y los tambores.',experiment:'Desplazar la segunda conga una semicorchea.',keep:'El silencio antes del drop.',resource:'Palmas grabadas en casa'})
 add('close',{week:plus(w,-7),wins:'Grabé mi primera prueba de mezcla.',pending:'Revisar la entrada del bajo.',next:'Comparar dos versiones en audífonos.'})
-for(let [title,who,status,d,t] of [['Preparar la intro de Calle 72','Artista','Pendiente',5,t2],['Escuchar V2 y dejar feedback','Manager','En curso',4,track],['Exportar la segunda versión','Artista','Hecha',0,track]])add('task',{title,who,status,due:plus(w,d),track:t,week:w,priority:'1',tag:'General'})
+for(let [title,who,status,d,t] of [['Preparar la intro de Calle 72','Artista','Pendiente',5,t2],['Escuchar V2 y dejar feedback','Manager','En curso',4,track],['Exportar la segunda versión','Artista','Hecha',0,track]])add('task',{goal:demoGoal,title,who,status,due:plus(w,d),track:t,week:w,priority:'1',tag:'General'})
 for(const [title,status,d,who] of [["Grabar un clip del set","Pendiente",6,"Artista"],["Ajustar la salida del drop","En curso",3,"Artista"],["Validar el uso del sample","Bloqueada",3,"Manager"],["Revisar la mezcla en audífonos","En revisión",2,"Manager"],["Grabar prueba en casa","Hecha",0,"Artista"]])add("task",{title,who,status,due:plus(w,d),track,week:w,priority:"0",tag:title.includes("clip")?"Contenido":"General"})
+let intakeDemo={draft:null,delivered:null,submitted:null,rev:0}
 async function api(path,data){
+ if(path==='onboarding'){
+  const d=intakeDemo
+  if(data){
+   if(user!=='Artista'||data.rev!==d.rev)throw Error('Revisa la sesión')
+   d.draft=data.answers.slice();d.rev++
+   if(data.submit){d.delivered=d.draft.slice();d.submitted=Date.now()}
+  }
+  const shared={answers:d.delivered,submitted:d.submitted}
+  return user==='Manager'?shared:{...shared,answers:d.draft?.slice(),rev:d.rev,changed:JSON.stringify(d.draft)!==JSON.stringify(d.delivered)}
+ }
+ if(path==='batch'){for(const t of data.tasks)add('task',t,user);return {count:data.tasks.length}}
  if(path==='state')return {role:user,rows:records.slice()}
  if(path==='upload'){let id=String(Date.now());media[id]=URL.createObjectURL(data);return {id}}
  if(path==='save'){
  const {kind,id,data:d}=data
+ if(kind==='work'){
+  const old=id&&by(id)
+  d.seconds=String(old?elapsed(old):Number(d.seconds||0))
+  d.since=d.mode==='running'?String(Date.now()):''
+ }
  if(kind==='task'&&d.priority==='1'&&records.filter(r=>r.kind==='task'&&r.week===d.week&&r.priority==='1'&&r.id!==id).length>=3)throw Error('Ya hay tres prioridades esta semana.')
  if(id){Object.assign(by(id),d);return {id}}
  return {id:+add(kind,d,user)}
